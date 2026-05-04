@@ -3,12 +3,13 @@
 # agreement with Google.
 """Execute a plan and yield the results of each task."""
 
-from typing import AsyncGenerator
+from collections.abc import AsyncGenerator
+
+from google import genai
+from google.genai import types as genai_types
 
 from concierge import utils
 from concierge.nodes.task_planning import schemas
-from google import genai
-from google.genai import types as genai_types
 
 
 @utils.default_retry
@@ -18,8 +19,7 @@ async def execute_plan(
     region: str,
     model_name: str,
 ) -> AsyncGenerator[tuple[int, schemas.Task], None]:
-    """
-    Executes a given plan step-by-step and yields the results of each task.
+    """Executes a given plan step-by-step and yields the results of each task.
 
     This function iterates through the tasks in a given plan, executes each task using a Gemini
     model with Google Search tool enabled, and yields the index and updated task with the result.
@@ -34,10 +34,9 @@ async def execute_plan(
         An asynchronous generator that yields tuples of (index, task), where index is the task's
         position in the plan and task is the updated task with the execution result.
     """
-
     executed_plan = plan.model_copy(deep=True)
 
-    client = genai.Client(vertexai=True, project=project, location=region)
+    client = genai.Client(enterprise=True, project=project, location=region)
 
     search_tool = genai_types.Tool(google_search=genai_types.GoogleSearch())
     system_instruction = """

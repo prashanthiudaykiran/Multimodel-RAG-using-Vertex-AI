@@ -3,10 +3,11 @@
 # agreement with Google.
 """Generate a plan for the executor."""
 
-from concierge import utils
-from concierge.nodes.task_planning import schemas
 from google import genai
 from google.genai import types as genai_types
+
+from concierge import utils
+from concierge.nodes.task_planning import schemas
 
 
 @utils.default_retry
@@ -17,8 +18,7 @@ async def generate_plan(
     model_name: str,
     history: list[schemas.PlannerTurn] | None = None,
 ) -> schemas.PlanOrRespond:
-    """
-    Generates a plan or a direct response based on the current turn and conversation history.
+    """Generates a plan or a direct response based on the current turn and conversation history.
 
     This function uses a Gemini model to analyze the user's input and the conversation history
     to determine whether to generate a step-by-step plan for further action or to provide a
@@ -35,10 +35,9 @@ async def generate_plan(
         A PlanOrRespond object, which can either contain a Response object (to respond to the user)
         or a Plan object (to generate a new plan).
     """
-
     history = history or []
 
-    client = genai.Client(vertexai=True, project=project, location=region)
+    client = genai.Client(enterprise=True, project=project, location=region)
 
     contents = [
         content
@@ -80,7 +79,6 @@ def get_turn_contents(
     turn: schemas.PlannerTurn,
 ) -> tuple[genai_types.Content, genai_types.Content]:
     """Extract user and model contents for plan generation using the given turn."""
-
     user_content = genai_types.UserContent(turn["user_input"])
 
     model_parts = list[str]()

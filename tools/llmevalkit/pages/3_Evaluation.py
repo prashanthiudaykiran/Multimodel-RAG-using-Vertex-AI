@@ -91,7 +91,7 @@ def get_autorater_pairwise_response(metric_prompt: str, model: str) -> dict:
         explanation: str
 
     client = genai.Client(
-        vertexai=True,
+        enterprise=True,
         project=os.getenv("PROJECT_ID"),
         location=os.getenv("LOCATION"),
     )

@@ -42,7 +42,7 @@ class ReviewResult(BaseModel):
 
 
 def get_client(project_id: str, location: str):
-    return genai.Client(vertexai=True, project=project_id, location=location)
+    return genai.Client(enterprise=True, project=project_id, location=location)
 
 
 def clue_generator(

@@ -12,9 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Gemini client initialization and connection management
-"""
+"""Gemini client initialization and connection management"""
 
 import logging
 import os
@@ -47,7 +45,7 @@ async def create_gemini_session():
 
             # Initialize Vertex AI client
             client = genai.Client(
-                vertexai=True,
+                enterprise=True,
                 location=location,
                 project=project_id,
                 # http_options={'api_version': 'v1beta'}
@@ -70,8 +68,8 @@ async def create_gemini_session():
         return session
 
     except ConfigurationError as e:
-        logger.error(f"Configuration error while creating Gemini session: {str(e)}")
+        logger.error(f"Configuration error while creating Gemini session: {e!s}")
         raise
     except Exception as e:
-        logger.error(f"Unexpected error while creating Gemini session: {str(e)}")
+        logger.error(f"Unexpected error while creating Gemini session: {e!s}")
         raise

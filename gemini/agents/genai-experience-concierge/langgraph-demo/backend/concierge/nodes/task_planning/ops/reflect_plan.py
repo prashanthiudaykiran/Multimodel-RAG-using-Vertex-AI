@@ -3,10 +3,11 @@
 # agreement with Google.
 """Reflect on the executed plan and either respond or generate a new plan."""
 
-from concierge import utils
-from concierge.nodes.task_planning import schemas
 from google import genai
 from google.genai import types as genai_types
+
+from concierge import utils
+from concierge.nodes.task_planning import schemas
 
 
 @utils.default_retry
@@ -17,8 +18,7 @@ async def reflect_plan(
     region: str,
     model_name: str,
 ) -> schemas.PlanOrRespond:
-    """
-    Reflects on a user's input and an executed plan to determine the next action
+    """Reflects on a user's input and an executed plan to determine the next action
     (response or new plan).
 
     This function uses a Gemini model to analyze the user's last message, the overall goal of the
@@ -37,8 +37,7 @@ async def reflect_plan(
         A PlanOrRespond object, which can either contain a Response object (to respond to the user)
         or a Plan object (to generate a new plan).
     """
-
-    client = genai.Client(vertexai=True, project=project, location=region)
+    client = genai.Client(enterprise=True, project=project, location=region)
 
     system_instructions = """
 # Mission

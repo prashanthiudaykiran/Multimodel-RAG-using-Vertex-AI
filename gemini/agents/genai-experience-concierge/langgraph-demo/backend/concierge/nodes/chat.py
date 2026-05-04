@@ -6,13 +6,14 @@
 import logging
 from typing import Literal, TypedDict
 
-from concierge import schemas, utils
+import pydantic
 from google import genai
 from google.genai import types as genai_types
 from langchain_core.runnables import config as lc_config
 from langgraph import types as lg_types
 from langgraph.config import get_stream_writer
-import pydantic
+
+from concierge import schemas, utils
 
 logger = logging.getLogger(__name__)
 
@@ -50,8 +51,7 @@ def build_chat_node(
         state: ChatState,
         config: lc_config.RunnableConfig,
     ) -> lg_types.Command[Literal[next_node]]:
-        """
-        Asynchronously invokes the chat node to generate a response using a Gemini model.
+        """Asynchronously invokes the chat node to generate a response using a Gemini model.
 
         This function takes the current conversation state, including the user's input
         and conversation history to generate a response using a Gemini model. It supports
@@ -85,7 +85,7 @@ def build_chat_node(
 
         # Initialize generate model
         client = genai.Client(
-            vertexai=True,
+            enterprise=True,
             project=chat_config.project,
             location=chat_config.region,
         )
@@ -157,7 +157,7 @@ def build_chat_node(
             # unexpected error, display it
             response_text = (
                 "An unexpected error occurred during generation, please try again."
-                f"\n\nError = {str(e)}"
+                f"\n\nError = {e!s}"
             )
             stream_writer({"error": response_text})
 

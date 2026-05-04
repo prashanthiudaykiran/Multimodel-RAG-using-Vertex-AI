@@ -45,7 +45,7 @@ Start the Fast API: Run the following command within the `adk_mcp_app` folder
 
 ```bash
 # Choose Model Backend: 0 -> Gemini Developer API, 1 -> Vertex AI
-GOOGLE_GENAI_USE_VERTEXAI=1
+GOOGLE_GENAI_USE_ENTERPRISE=1
 
 # Gemini Developer API backend config
 GOOGLE_API_KEY=YOUR_VALUE_HERE

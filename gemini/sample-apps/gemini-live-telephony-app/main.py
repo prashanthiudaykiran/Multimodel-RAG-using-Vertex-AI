@@ -41,7 +41,7 @@ MODEL_ID = os.getenv("GOOGLE_GENAI_MODEL", "gemini-live-2.5-flash-native-audio")
 # Initialize Gemini Client
 try:
     client = genai.Client(
-        vertexai=True,
+        enterprise=True,
         project=os.getenv("GOOGLE_CLOUD_PROJECT"),
         location=os.getenv("GOOGLE_CLOUD_LOCATION"),
     )

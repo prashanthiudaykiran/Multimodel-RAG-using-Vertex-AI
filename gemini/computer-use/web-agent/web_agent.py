@@ -21,13 +21,13 @@ from google.genai.types import (
     ComputerUse,
     Content,
     Environment,
+    FinishReason,
     FunctionResponse,
     FunctionResponseBlob,
     GenerateContentConfig,
     Part,
     ThinkingConfig,
     Tool,
-    FinishReason,
 )
 from playwright.async_api import Page, async_playwright
 
@@ -144,7 +144,7 @@ async def agent_loop(initial_prompt: str, max_turns: int = 20) -> None:
     if not PROJECT_ID:
         raise ValueError("GOOGLE_PROJECT_ID environment variable not set.")
 
-    client = genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION)
+    client = genai.Client(enterprise=True, project=PROJECT_ID, location=LOCATION)
 
     browser = None
     try:
@@ -204,7 +204,7 @@ async def agent_loop(initial_prompt: str, max_turns: int = 20) -> None:
 
                 if response.candidates[0].finish_reason == FinishReason.SAFETY:
                     print(
-                        f"🛑 SAFETY TRIGGERED: The model halted execution due to safety policies."
+                        "🛑 SAFETY TRIGGERED: The model halted execution due to safety policies."
                     )
                     print(f"Details: {response.candidates[0].safety_ratings}")
                     break

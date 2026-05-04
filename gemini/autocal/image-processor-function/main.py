@@ -12,8 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Async Google Cloud Run function that is triggered through Eventarc by a
+"""Async Google Cloud Run function that is triggered through Eventarc by a
 document written in the `screenshots` Firestore collection.
 
 The schema of the `screenshots` collection is:
@@ -45,8 +44,11 @@ import datetime
 import json
 import os
 
-from cloudevents.http import CloudEvent
 import functions_framework
+
+# from google.protobuf.json_format import MessageToDict
+import google.cloud.firestore
+from cloudevents.http import CloudEvent
 from google import genai
 from google.api_core.exceptions import (
     GoogleAPICallError,
@@ -55,9 +57,6 @@ from google.api_core.exceptions import (
     PermissionDenied,
     ResourceExhausted,
 )
-
-# from google.protobuf.json_format import MessageToDict
-import google.cloud.firestore
 from google.events.cloud import firestore as firestoredata
 from google.genai.types import GenerateContentConfig, Part
 
@@ -65,7 +64,7 @@ from google.genai.types import GenerateContentConfig, Part
 MODEL_ID = os.environ.get("MODEL_ID", "gemini-2.0-flash-001")
 LOCATION = os.environ.get("LOCATION", "europe-west1")
 
-client = genai.Client(vertexai=True, location=LOCATION)
+client = genai.Client(enterprise=True, location=LOCATION)
 
 # Initialize Firestore client
 db = google.cloud.firestore.Client()

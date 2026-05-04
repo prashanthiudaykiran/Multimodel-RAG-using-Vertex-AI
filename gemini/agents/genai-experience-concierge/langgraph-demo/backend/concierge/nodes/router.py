@@ -5,15 +5,16 @@
 
 import enum
 import logging
-from typing import Literal, TypedDict, TypeVar
+from typing import Literal, TypeVar, TypedDict
 
-from concierge import schemas, utils
+import pydantic
 from google import genai
 from google.genai import types as genai_types
 from langchain_core.runnables import config as lc_config
 from langgraph import types as lg_types
 from langgraph.config import get_stream_writer
-import pydantic
+
+from concierge import schemas, utils
 
 logger = logging.getLogger(__name__)
 
@@ -65,10 +66,7 @@ def build_semantic_router_node(
     system_prompt: str,
     class_node_mapping: dict[str, str],
 ) -> schemas.Node:
-    """
-    Builds a LangGraph node that can dynamically route between sub-agents based on user intent.
-    """
-
+    """Builds a LangGraph node that can dynamically route between sub-agents based on user intent."""
     # ignore typing errors, this creates a valid literal type
     NextNodeT = Literal[*class_node_mapping.values()]  # type: ignore
 
@@ -95,8 +93,7 @@ def build_semantic_router_node(
         state: RouterState,
         config: lc_config.RunnableConfig,
     ) -> lg_types.Command[NextNodeT]:
-        """
-        Asynchronously invokes the router node to classify user input and determine the next action.
+        """Asynchronously invokes the router node to classify user input and determine the next action.
 
         This function takes the current conversation state and configuration, interacts with the
         Gemini model to classify the user's input based on predefined categories, and
@@ -112,7 +109,6 @@ def build_semantic_router_node(
             A Command object that specifies the next node to transition to
             and the updated conversation state. This state includes the router classification.
         """
-
         router_config = RouterConfig.model_validate(
             config.get("configurable", {}).get("router_config", {})
         )
@@ -124,7 +120,7 @@ def build_semantic_router_node(
 
         # Initialize generate model
         client = genai.Client(
-            vertexai=True,
+            enterprise=True,
             project=router_config.project,
             location=router_config.region,
         )
@@ -133,7 +129,7 @@ def build_semantic_router_node(
         turns = state.get("turns", [])
         contents = [
             content
-            for turn in turns[-router_config.max_router_turn_history :]  # noqa: E203
+            for turn in turns[-router_config.max_router_turn_history :]
             for content in turn.get("messages", [])
         ] + [user_content]
 

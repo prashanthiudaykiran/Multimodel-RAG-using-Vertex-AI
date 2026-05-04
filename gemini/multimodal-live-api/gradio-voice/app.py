@@ -1,7 +1,10 @@
 import asyncio
 import pathlib
-from typing import AsyncGenerator, Literal, cast
+from collections.abc import AsyncGenerator
+from typing import Literal, cast
 
+import gradio as gr
+import numpy as np
 from fastrtc import AsyncStreamHandler, WebRTC, async_aggregate_bytes_to_16bit
 from google import genai
 from google.genai.types import (
@@ -12,8 +15,6 @@ from google.genai.types import (
     SpeechConfig,
     VoiceConfig,
 )
-import gradio as gr
-import numpy as np
 
 current_dir = pathlib.Path(__file__).parent
 
@@ -61,7 +62,7 @@ class GeminiHandler(AsyncStreamHandler):
         system_instruction: str | None = None,
     ) -> AsyncGenerator[bytes, None]:
         """Connect to the Gemini server and start the stream."""
-        client = genai.Client(vertexai=True, project=project_id, location=location)
+        client = genai.Client(enterprise=True, project=project_id, location=location)
         config = LiveConnectConfig(
             response_modalities=["AUDIO"],
             speech_config=SpeechConfig(

@@ -13,22 +13,23 @@
 # limitations under the License.
 # pylint: disable=too-many-lines
 
-"""
-This is a Mesop application designed to show the use of
+"""This is a Mesop application designed to show the use of
 Gemini API in Vertex AI in a UX
 """
 
-from dataclasses import field
 import os
-from typing import Any, Generator
+from collections.abc import Generator
+from dataclasses import field
+from typing import Any
 
+import mesop as me
 from dataclasses_json import dataclass_json
 from google import genai
 from google.genai.types import GenerateContentConfig, Part
-import mesop as me
 from shared.nav_menu import nav_menu
 from shared.prompts import VIDEO_GEOLOCATION_PROMPT, VIDEO_TAGS_PROMPT
 from shared.styles import (
+    FANCY_TEXT_GRADIENT,
     _BOX_STYLE,
     _SPINNER_STYLE,
     _STORY_INPUT_STYLE,
@@ -38,12 +39,11 @@ from shared.styles import (
     _STYLE_OTHER_TAB,
     _STYLE_TITLE_BOX,
     _TABBER_STYLE,
-    FANCY_TEXT_GRADIENT,
 )
 
 PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT")  # Your Google Cloud Project ID
 LOCATION = os.environ.get("GOOGLE_CLOUD_REGION")  # Your Google Cloud Project Region
-client = genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION)
+client = genai.Client(enterprise=True, project=PROJECT_ID, location=LOCATION)
 
 PAGE_TITLE = "Gemini in Vertex AI with Mesop"
 
@@ -682,17 +682,17 @@ def on_load(e: me.LoadEvent) -> None:  # pylint: disable=W0613
 @me.component
 def vertex_gemini_header() -> None:
     """Vertex AI Gemini Header component"""
-    with me.box(style=_STYLE_MAIN_HEADER):
-        with me.box(style=_STYLE_TITLE_BOX):
-            with me.box(
-                style=me.Style(
-                    display="flex", flex_direction="row", gap=5, align_content="center"
-                ),
-            ):
-                me.text(
-                    "Gemini in Vertex AI ", type="headline-5", style=FANCY_TEXT_GRADIENT
-                )
-                me.text("with Mesop", type="headline-5")
+    with (
+        me.box(style=_STYLE_MAIN_HEADER),
+        me.box(style=_STYLE_TITLE_BOX),
+        me.box(
+            style=me.Style(
+                display="flex", flex_direction="row", gap=5, align_content="center"
+            ),
+        ),
+    ):
+        me.text("Gemini in Vertex AI ", type="headline-5", style=FANCY_TEXT_GRADIENT)
+        me.text("with Mesop", type="headline-5")
 
 
 # Generate a story page / main
@@ -1054,28 +1054,32 @@ def image_math_reasoning_tab() -> None:
     )
     me.box(style=me.Style(height=12))
 
-    with me.box(
-        style=me.Style(display="grid", gap=0, grid_template_columns="repeat(4, 1fr)")
-    ):
-        with me.box(
+    with (
+        me.box(
+            style=me.Style(
+                display="grid", gap=0, grid_template_columns="repeat(4, 1fr)"
+            )
+        ),
+        me.box(
             style=me.Style(
                 display="grid",
                 flex_direction="column",
                 gap=2,
             )
+        ),
+    ):
+        me.image(
+            src=IMAGE_MATH,
+            alt="math equation ",
+            style=me.Style(width="350px"),
+        )
+        with me.box(
+            style=me.Style(align_content="center", flex_grow=1, display="flex")
         ):
-            me.image(
-                src=IMAGE_MATH,
-                alt="math equation ",
-                style=me.Style(width="350px"),
+            me.text(
+                "image of a math equation",
+                style=me.Style(color="rgba(49, 51, 63, 0.6)", font_size="14px"),
             )
-            with me.box(
-                style=me.Style(align_content="center", flex_grow=1, display="flex")
-            ):
-                me.text(
-                    "image of a math equation",
-                    style=me.Style(color="rgba(49, 51, 63, 0.6)", font_size="14px"),
-                )
     me.box(style=me.Style(height=12))
 
     me.text("Our expectation: Ask questions about the math equation as follows:")
@@ -1511,22 +1515,24 @@ def video_playground_page_tabber() -> None:
     """Page tabber for video playground"""
     state = me.state(State)
 
-    with me.box(
-        style=_TABBER_STYLE,
+    with (
+        me.box(
+            style=_TABBER_STYLE,
+        ),
+        me.box(style=me.Style(display="flex", flex_direction="row", gap=5)),
     ):
-        with me.box(style=me.Style(display="flex", flex_direction="row", gap=5)):
-            for tab in video_tabs_json:
-                disabled = False
-                if state.image_tab == tab.get("name"):
-                    disabled = True
-                me.button(
-                    tab.get("display"),
-                    key=f"{tab.get('name')}",
-                    on_click=image_switch_tab,
-                    disabled=disabled,
-                    style=_STYLE_CURRENT_TAB if disabled else _STYLE_OTHER_TAB,
-                    # type="flat" if disabled else "stroked"
-                )
+        for tab in video_tabs_json:
+            disabled = False
+            if state.image_tab == tab.get("name"):
+                disabled = True
+            me.button(
+                tab.get("display"),
+                key=f"{tab.get('name')}",
+                on_click=image_switch_tab,
+                disabled=disabled,
+                style=_STYLE_CURRENT_TAB if disabled else _STYLE_OTHER_TAB,
+                # type="flat" if disabled else "stroked"
+            )
 
     match state.image_tab:
         case "desc":

@@ -12,13 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""
-Configuration for Vertex AI Gemini Multimodal Live Proxy Server
-"""
+"""Configuration for Vertex AI Gemini Multimodal Live Proxy Server"""
 
 import logging
 import os
-from typing import Optional
 
 from dotenv import load_dotenv
 from google.cloud import secretmanager
@@ -56,10 +53,10 @@ class ApiConfig:
     def __init__(self):
         # Determine if using Vertex AI
         self.use_vertex = (
-            os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "false").lower() == "true"
+            os.getenv("GOOGLE_GENAI_USE_ENTERPRISE", "false").lower() == "true"
         )
 
-        self.api_key: Optional[str] = None
+        self.api_key: str | None = None
 
         logger.info(f"Initialized API configuration with Vertex AI: {self.use_vertex}")
 
@@ -93,8 +90,8 @@ api_config = ApiConfig()
 
 # Model configuration
 if api_config.use_vertex:
-    MODEL = os.getenv("MODEL_GOOGLE_GENAI_USE_VERTEXAI", "gemini-2.0-flash-exp")
-    VOICE = os.getenv("VOICE_GOOGLE_GENAI_USE_VERTEXAI", "Aoede")
+    MODEL = os.getenv("MODEL_GOOGLE_GENAI_USE_ENTERPRISE", "gemini-2.0-flash-exp")
+    VOICE = os.getenv("VOICE_GOOGLE_GENAI_USE_ENTERPRISE", "Aoede")
 else:
     MODEL = os.getenv("MODEL_DEV_API", "models/gemini-2.0-flash-exp")
     VOICE = os.getenv("VOICE_DEV_API", "Puck")
@@ -116,7 +113,7 @@ for name, url in CLOUD_FUNCTIONS.items():
 
 # Load system instructions
 try:
-    with open("config/system-instructions.txt", "r") as f:
+    with open("config/system-instructions.txt") as f:
         SYSTEM_INSTRUCTIONS = f.read()
 except Exception as e:
     logger.error(f"Failed to load system instructions: {e}")

@@ -98,13 +98,13 @@ Create a `.env` file in the `adk_multiagent_mcp_app` directory with the followin
 
 ```dotenv
 # Choose Model Backend: 0 -> ML Dev, 1 -> Vertex AI
-GOOGLE_GENAI_USE_VERTEXAI=1
+GOOGLE_GENAI_USE_ENTERPRISE=1
 
-# --- ML Dev Backend Configuration (if GOOGLE_GENAI_USE_VERTEXAI=0) ---
+# --- ML Dev Backend Configuration (if GOOGLE_GENAI_USE_ENTERPRISE=0) ---
 # Obtain your API key from Google AI Studio or Google Cloud console
 GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
 
-# --- Vertex AI Backend Configuration (if GOOGLE_GENAI_USE_VERTEXAI=1) ---
+# --- Vertex AI Backend Configuration (if GOOGLE_GENAI_USE_ENTERPRISE=1) ---
 # Your Google Cloud Project ID
 GOOGLE_CLOUD_PROJECT="your-project-id"
 # The location (region) for Vertex AI services

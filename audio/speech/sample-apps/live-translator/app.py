@@ -1,11 +1,11 @@
 import os
 
+import streamlit as st
 from google import genai
 from google.api_core.client_options import ClientOptions
 from google.cloud import texttospeech_v1beta1 as texttospeech
 from google.genai.chats import Chat
 from google.genai.types import GenerateContentConfig, Part
-import streamlit as st
 
 # Initialize session state for chat history
 if "chat_history" not in st.session_state:
@@ -34,7 +34,7 @@ LANGUAGE_MAP = {
 @st.cache_resource
 def load_chat() -> Chat:
     """Load Google Gen AI Client."""
-    client = genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION)
+    client = genai.Client(enterprise=True, project=PROJECT_ID, location=LOCATION)
 
     return client.chats.create(
         model=MODEL_ID,

@@ -98,7 +98,7 @@ gcloud builds submit --config server/cloudbuild.yaml
     *   Sets the region (default `us-central1` - modify YAML if needed).
     *   Allows unauthenticated access (for easy client connection - **consider restricting access in production**).
     *   Sets the container port to `8081`.
-    *   Sets environment variables (`GOOGLE_CLOUD_PROJECT`, `LOG_LEVEL`). You can add more here (like `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_LOCATION`, or Function URLs if not using secrets).
+    *   Sets environment variables (`GOOGLE_CLOUD_PROJECT`, `LOG_LEVEL`). You can add more here (like `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_LOCATION`, or Function URLs if not using secrets).
     *   Assigns the `livewire-backend` service account created earlier.
 
 ### 4. Get the Backend Service URL

@@ -80,7 +80,7 @@ sql_query_tool = Tool(
     ],
 )
 
-client = genai.Client(vertexai=True, location=LOCATION)
+client = genai.Client(enterprise=True, location=LOCATION)
 
 st.set_page_config(
     page_title="SQL Talk with BigQuery",
@@ -116,7 +116,7 @@ if "messages" not in st.session_state:
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
-        st.markdown(message["content"].replace("$", r"\$"))  # noqa: W605
+        st.markdown(message["content"].replace("$", r"\$"))
         try:
             with st.expander("Function calls, parameters, and responses"):
                 st.markdown(message["backend_details"])
@@ -228,7 +228,7 @@ if prompt := st.chat_input("Ask me about information in the database..."):
                             the data. Try rephrasing your question to help the
                             model generate a valid query. Details:
 
-                            {str(e)}"""
+                            {e!s}"""
                             st.error(error_message)
                             api_response = error_message
                             api_requests_and_responses.append(
@@ -282,7 +282,7 @@ if prompt := st.chat_input("Ask me about information in the database..."):
 
             full_response = part.text
             with message_placeholder.container():
-                st.markdown(full_response.replace("$", r"\$"))  # noqa: W605
+                st.markdown(full_response.replace("$", r"\$"))
                 with st.expander("Function calls, parameters, and responses:"):
                     st.markdown(backend_details)
 
@@ -300,7 +300,7 @@ if prompt := st.chat_input("Ask me about information in the database..."):
                 trying to process your request. Please try rephrasing your
                 question. Details:
 
-                {str(e)}"""
+                {e!s}"""
             st.error(error_message)
             st.session_state.messages.append(
                 {

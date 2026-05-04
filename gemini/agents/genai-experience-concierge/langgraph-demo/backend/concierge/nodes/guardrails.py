@@ -6,13 +6,14 @@
 import logging
 from typing import Literal, TypedDict
 
-from concierge import schemas, utils
+import pydantic
 from google import genai
 from google.genai import types as genai_types
 from langchain_core.runnables import config as lc_config
 from langgraph import types as lg_types
 from langgraph.config import get_stream_writer
-import pydantic
+
+from concierge import schemas, utils
 
 logger = logging.getLogger(__name__)
 
@@ -20,8 +21,7 @@ DEFAULT_FALLBACK_RESPONSE = "I apologize, but I am unable to assist with this qu
 
 
 class InputGuardrails(pydantic.BaseModel):
-    """
-    Represents the classification of a user request by the guardrails system.
+    """Represents the classification of a user request by the guardrails system.
 
     Attributes:
         blocked: Indicates whether the request should be blocked.
@@ -81,15 +81,13 @@ def build_guardrail_node(
     guardrail_fallback_response: str = DEFAULT_FALLBACK_RESPONSE,
 ) -> schemas.Node:
     """Builds a LangGraph node for classifying user input as blocked or allowed."""
-
     NextNodeT = Literal[allowed_next_node, blocked_next_node]  # type: ignore
 
     async def ainvoke(
         state: GuardrailState,
         config: lc_config.RunnableConfig,
     ) -> lg_types.Command[NextNodeT]:
-        """
-        Asynchronously invokes the guardrails node to classify user input
+        """Asynchronously invokes the guardrails node to classify user input
         and determine the next action.
 
         This function classifies the user's input based on predefined guardrails,
@@ -106,7 +104,6 @@ def build_guardrail_node(
             and the updated conversation state. This state includes the guardrail classification
             and the appropriate response to the user.
         """
-
         stream_writer = get_stream_writer()
 
         guardrail_config = GuardrailConfig.model_validate(
@@ -118,7 +115,7 @@ def build_guardrail_node(
 
         # Initialize generate model
         client = genai.Client(
-            vertexai=True,
+            enterprise=True,
             project=guardrail_config.project,
             location=guardrail_config.region,
         )

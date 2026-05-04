@@ -18,7 +18,7 @@ import asyncio
 import json
 import logging
 import os
-from typing import Any, Dict
+from typing import Any
 
 from google.genai import Client
 from google.genai.live import AsyncSession
@@ -40,7 +40,7 @@ GEMINI_MODEL: str = "gemini-2.0-flash-live-preview-04-09"
 
 # Gemini API Client: Use either one of the following APIs
 gemini_client: Client = (
-    Client(vertexai=True, project=PROJECT_ID, location=LOCATION)
+    Client(enterprise=True, project=PROJECT_ID, location=LOCATION)
     if not GEMINI_API_KEY
     else Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1alpha"})
 )
@@ -59,17 +59,14 @@ app: Quart = Quart(__name__)
 
 @app.route("/")
 async def index() -> Response:
-    """
-    Serve index.html for the index access.
-    """
+    """Serve index.html for the index access."""
     return await send_from_directory("public", "index.html")
 
 
 async def upstream_worker(
     gemini_session: AsyncSession, client_websocket: Websocket
 ) -> None:
-    """
-    Continuously read messages from the client WebSocket
+    """Continuously read messages from the client WebSocket
     and forward them to Gemini.
     """
     while True:
@@ -83,8 +80,7 @@ async def upstream_worker(
 async def downstream_worker(
     gemini_session: AsyncSession, client_websocket: Websocket
 ) -> None:
-    """
-    Continuously read streaming responses from Gemini
+    """Continuously read streaming responses from Gemini
     and send them directly to the client WebSocket.
     """
     while True:
@@ -92,7 +88,7 @@ async def downstream_worker(
             if not response:
                 continue
 
-            packet: Dict[str, Any] = {
+            packet: dict[str, Any] = {
                 "text": response.text if response.text else "",
                 "turn_complete": response.server_content.turn_complete,
             }
@@ -102,10 +98,7 @@ async def downstream_worker(
 
 @app.websocket("/live")
 async def live() -> None:
-    """
-    WebSocket endpoint for live (streaming) connections to Gemini.
-    """
-
+    """WebSocket endpoint for live (streaming) connections to Gemini."""
     # Connect to Gemini in "live" (streaming) mode
     async with gemini_client.aio.live.connect(
         model=GEMINI_MODEL, config=gemini_config

@@ -209,7 +209,7 @@ class GcpPrompt:
             raise ValueError("Prompt data is not loaded. Cannot generate response.")
 
         client = genai.Client(
-            vertexai=True,
+            enterprise=True,
             project=os.getenv("PROJECT_ID"),
             location=os.getenv("LOCATION"),
         )
